@@ -1,0 +1,41 @@
+AI Interaction Log – Assignment 1 (Node.js + Express)
+Student: Sebastia Taraguay
+Course: Node.js
+Assignment: Server Requirements + API + Frontend Interaction
+AI Assistant: Microsoft Copilot
+Date Range: Feb 2026
+
+1. Project Setup & Server Requirements
+User Request:
+Asked how to start a Node.js project with Express and how to implement required server middleware (morgan, static files, JSON parsing, URL-encoded parsing).
+AI Response Summary:
+• 	Provided step‑by‑step instructions to initialize a Node project.
+• 	Explained installation of Express and Morgan.
+• Provided a complete server.js template including:
+    - morgan('dev')
+    - express.static('public')
+    - express.json()
+    - express.urlencoded({ extended: true })
+• Explained router mounting using:
+    - app.use('/', pagesRouter)
+    - app.use('/api', apiRouter)
+
+2. API Router Setup & Error Fixing
+User Request:
+Encountered a path-to-regexp error when using /api/*.
+AI Response Summary:
+- Explained that Express 5 no longer accepts /api/* patterns.
+- Moved API 404 handling inside api.routes.js instead of server.js.
+- Ensured the 404 middleware is placed after all API routes.
+
+3. Debugging 404 Errors
+User Request:
+API returned 404 for /api/projects
+AI Response Summary:
+• 	Provided corrected use of 404 global and order of routes.
+
+4. Generate ai-interaction.log.txt and README.middleware
+User Request:
+Give me de AI log and the readme for my project
+AI Response Summary:
+• 	Provided two files.
