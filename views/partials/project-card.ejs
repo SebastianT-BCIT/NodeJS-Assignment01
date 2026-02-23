@@ -1,0 +1,20 @@
+<% if (projects && projects.length > 0) { %>
+    <% projects.forEach(project => { %>
+    <div class="project-card">
+        <h3><%= project.title %></h3>
+        <p><%= project.tagline %></p>
+
+        <div class="tags">
+            <%- project.stack.map((item) => `<span class="tag">${item}</span>`).join("") %>
+        </div>
+
+        <a class="details-btn" href="/projects/<%= project.id %>">
+            Details
+        </a>
+    </div>
+    <% }) %>
+
+<% } else { %>
+    <p>No projects found.</p>
+<% } %>
+  

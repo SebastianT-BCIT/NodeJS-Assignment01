@@ -1,92 +1,41 @@
-const container = document.getElementById("projects-container");
-const detailsArea = document.getElementById("project-details");
-const detailsContent = document.getElementById("details-content");
+const data = require("../../data/projects");
+const projects = data.projects;
 
-async function loadProjects(query = "") {
+function projectsView(req, res, q = "") {
   try {
-    const res = await fetch(`/api/projects?q=${query}`);
-    if (!res.ok) throw new Error("Error fetching projects");
+    const q = req.query.q?.toLowerCase();
 
-    const projects = await res.json();
-    console.log("Loaded projects:", projects);
-    renderProjectCards(projects);
+    let results = projects.filter((p) => p.status === true);
+
+    if (q) {
+      results = results.filter((project) => {
+        return (coincidence =
+          project.title.toLowerCase().includes(q) ||
+          project.tagline.toLowerCase().includes(q) ||
+          project.description.toLowerCase().includes(q) ||
+          project.stack.some((item) => item.toLowerCase().includes(q)) ||
+          project.tags.some((item) => item.toLowerCase().includes(q)));
+      });
+    }
+    return res.render("projects", { title: "Projects", projects: results });
   } catch (err) {
-    console.error(err);
-    container.innerHTML = `<p class="error">Failed to load projects.</p>`;
+    return res.status(500).render("projects", { title: "Projects", projects: [] });
   }
 }
 
-function renderProjectCards(projects) {
-  container.innerHTML = "";
-
-  projects.forEach((project) => {
-    const card = document.createElement("div");
-    card.className = "project-card";
-
-    card.innerHTML = `
-      <h3>${project.title}</h3>
-      <p>${project.tagline}</p>
-
-      <div class="tags">
-        ${project.stack.map((item) => `<span class="tag">${item}</span>`).join("")}
-      </div>
-
-      <button class="details-btn" data-id="${project.id}">
-        Details
-      </button>
-    `;
-
-    container.appendChild(card);
-  });
-
-  document.querySelectorAll(".details-btn").forEach((btn) => {
-    btn.addEventListener("click", () => loadProjectDetails(btn.dataset.id));
-  });
-}
-
-async function loadProjectDetails(id) {
+function projectDetailsView(req, res) {
   try {
-    const res = await fetch(`/api/projects/${id}`);
-    if (!res.ok) {
-      if (res.status === 404) {
-        detailsContent.innerHTML = `<p class="error">Project not found.</p>`;
-        return;
-      }
-      throw new Error("Error fetching project details");
+    const id = req.params.id;
+    const project = projects.find((p) => p.id === id && p.status === true);
+
+    if (!project) {
+      return res.status(404).render("404", { title: "Project Not Found" });
     }
 
-    const project = await res.json();
-    renderProjectDetails(project);
+    return res.render("project-details", { title: `Project ${id}`, project, projects, layout: "./layouts/layout-sidebar" });
   } catch (err) {
-    console.error(err);
-    detailsContent.innerHTML = `<p class="error">Failed to load project details.</p>`;
+    res.status(500).render("project-details", { title: "Project Details", project: null });
   }
 }
 
-function renderProjectDetails(project) {
-  detailsContent.innerHTML = `
-    <h2>${project.title}</h2>
-    <h4>${project.tagline}</h4>
-    <p>${project.description}</p>
-
-    <div class="tags">
-      ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
-    </div>
-
-    <div class="project-images">
-      <img src="${project.images[0].path}" alt="${project.images[0].alt}">
-      <img src="${project.images[1].path}" alt="${project.images[1].alt}">
-    </div>
-  `;
-  detailsArea.style.display = "block";
-}
-
-window.onclick = function (event) {
-  if (event.target == detailsArea) {
-    detailsArea.style.display = "none";
-  }
-};
-const params = new URLSearchParams(window.location.search);
-const q = params.get("q");
-
-loadProjects(q || "");
+module.exports = { projectsView, projectDetailsView };

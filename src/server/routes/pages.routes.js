@@ -1,23 +1,22 @@
 const express = require("express");
 const router = express.Router();
 const path = require("path");
-
-const pagesDir = path.join(__dirname, "../../pages");
+const { projectsView, projectDetailsView } = require("../../../public/js/projects");
 
 router.get("/", (req, res) => {
-  res.sendFile(path.join(pagesDir, "index.html"));
+  res.render("index", { title: "Home" });
 });
 
 router.get("/about", (req, res) => {
-  res.sendFile(path.join(pagesDir, "about.html"));
+  res.render("about", { title: "About" });
 });
 
-router.get("/projects", (req, res) => {
-  res.sendFile(path.join(pagesDir, "projects.html"));
-});
+router.get("/projects", projectsView);
+
+router.get("/projects/:id", projectDetailsView);
 
 router.get("/contact", (req, res) => {
-  res.sendFile(path.join(pagesDir, "contact.html"));
+  res.render("contact", { title: "Contact" });
 });
 
 router.post("/contact", (req, res) => {
@@ -25,8 +24,7 @@ router.post("/contact", (req, res) => {
 
   console.log("New contact message:");
   console.log({ name, email, message });
-
-  res.status(200).json({ success: true, message: "Message received successfully!" });
+  res.status(200).render("contact-success", { title: "Contact-success" });
 });
 
 module.exports = router;

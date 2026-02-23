@@ -43,7 +43,7 @@ router.get("/projects/:id", (req, res) => {
 });
 
 router.use((req, res) => {
-  res.status(404).json({ error: "Not found" });
+  res.status(404).json({ error: "404 - Not found" });
 });
 
 module.exports = router;

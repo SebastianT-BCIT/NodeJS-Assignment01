@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Portfolio Launchpad</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Persistent Navigation -->
+    <%- include('../partials/header.ejs') %>
+
+    <div class="aside-container">
+      <!-- Injection Point: The specific view content renders here -->
+      <main style="flex: 3"><%- body %></main>
+      <aside>
+        <h3>Other projects</h3>
+        <%- include('../partials/project-card.ejs') %>
+      </aside>
+    </div>
+
+    <!-- Persistent Footer -->
+    <%- include('../partials/footer.ejs') %>
+  </body>
+</html>

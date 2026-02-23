@@ -12,6 +12,7 @@ body {
   margin: 0;
   padding: 0;
   color: #333;
+  min-height: 100vh;
 }
 
 header {
@@ -35,6 +36,7 @@ main {
   padding: 2rem;
   max-width: 960px;
   margin: 0 auto;
+  min-height: 100%;
 }
 
 h1 {
@@ -91,30 +93,28 @@ h1 {
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
+  text-decoration: none;
 }
 /* Details View */
 #project-details {
-  background: #fff;
   border: 1px solid #ddd;
   padding: 2rem;
   border-radius: 8px;
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0, 0, 0); /* Fallback color */
-  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
 }
 
 #details-content {
-  width: 70%;
-  margin: 15% auto;
-  background: #fff;
-  padding: 16px;
-  border-radius: 15px;
+  background: inherit;
+}
+
+.aside-container {
+  display: flex;
+}
+aside {
+  padding: 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
 }
 
 #close-details {
@@ -185,4 +185,10 @@ button[type="submit"]:hover {
   border: 1px solid #f5c6cb;
   border-radius: 4px;
   margin-bottom: 1.5rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
 }

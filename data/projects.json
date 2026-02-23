@@ -2,13 +2,13 @@
   "projects": [
     {
       "id": "p-2001",
-      "slug": "vanilla-js-game",
-      "title": "Neon Dodger",
-      "tagline": "A fast little arcade game built with pure JavaScript.",
-      "description": "A keyboard-controlled browser game with collision detection, scoring, difficulty scaling, and a restart loop. Built without frameworks to focus on DOM, events, timing, and state.",
-      "status": true,
-      "stack": ["html", "css", "javascript"],
-      "tags": ["dom", "events", "game-loop", "state"],
+    "slug": "imaxscan-3d-django",
+    "title": "ImaxScan 3D",
+    "tagline": "A Django-based web application for dental laboratory management.",
+    "description": "A full-stack web application built with Django that allows dental laboratories to manage appointments, test requests, and 3D scan results. It includes secure user authentication, file handling for 3D scans, and an intuitive interface for patients and doctors to upload, view, and manage data efficiently.",
+    "status": true,
+    "stack": ["python", "django", "javascript", "html", "css"],
+    "tags": ["fullstack", "authentication", "file-upload", "health-tech", "web-application"],
       "images": [
         {
           "path": "/images/projects/vanilla-js-game/cover.png",
@@ -28,13 +28,13 @@
     },
     {
       "id": "p-2002",
-      "slug": "react-movie-database",
-      "title": "ReelFinder",
-      "tagline": "Search, filter, and favorite movies in React.",
-      "description": "A React app that consumes a movie API, supports search and filters, shows detail pages, and persists favorites. Focus on components, state, routing, and async fetching.",
-      "status": true,
-      "stack": ["react", "javascript", "css", "api"],
-      "tags": ["spa", "fetch", "routing", "state"],
+    "slug": "exporta-bubble-app",
+    "title": "Exporta",
+    "tagline": "A web platform that connects Latin American suppliers with the U.S. market.",
+    "description": "A web application designed to help suppliers from Latin America export products to the USA through a simple step-by-step interface. It enables users to create export orders, manage inventory, and track shipments in an intuitive workflow.",
+    "status": true,
+    "stack": ["bubble", "javascript", "html", "css"],
+    "tags": ["logistics", "inventory", "export", "workflow", "frontend"],
       "images": [
         {
           "path": "/images/projects/react-movie-database/cover.png",
@@ -54,13 +54,13 @@
     },
     {
       "id": "p-2003",
-      "slug": "news-style-landing-page",
-      "title": "Daily Byte",
-      "tagline": "A responsive, news-style landing page.",
-      "description": "A layout-focused project with hero, featured stories, categories, and a responsive grid. Emphasis on typography, spacing, and mobile-first design.",
-      "status": true,
-      "stack": ["html", "css", "sass"],
-      "tags": ["responsive", "grid", "typography", "layout"],
+    "slug": "fexlaw-law-firm-website",
+    "title": "Fexlaw",
+    "tagline": "A professional website for a law firm.",
+    "description": "A modern and responsive website built to showcase the legal services and expertise of a law firm. Designed with a clean layout and intuitive navigation to provide a professional digital presence across desktop and mobile devices.",
+    "status": true,
+    "stack": ["wordpress", "javascript", "html", "css"],
+    "tags": ["corporate-website", "responsive-design", "frontend", "professional-site"],
       "images": [
         {
           "path": "/images/projects/news-style-landing-page/cover.png",
@@ -79,14 +79,13 @@
       }
     },
     {
-      "id": "p-2004",
-      "slug": "node-express-mongo-portfolio",
-      "title": "Portfolio API + Views",
-      "tagline": "A data-driven portfolio powered by Node, Express, and MongoDB.",
-      "description": "Server-rendered portfolio pages backed by MongoDB. Projects load from the database, detail pages use slugs, and an admin route supports basic CRUD for entries.",
-      "status": true,
-      "stack": ["node", "express", "mongodb", "mongoose", "ejs"],
-      "tags": ["server-rendered", "crud", "routing", "database"],
+    "slug": "fextor-consulting-website",
+    "title": "Fextor",
+    "tagline": "A corporate website for a consulting and cybersecurity company.",
+    "description": "A sleek and professional website created to present consulting and cybersecurity services. The platform highlights expertise in risk management, IT consulting, and cybersecurity with a modern layout and clear service structure.",
+    "status": true,
+    "stack": ["wordpress", "javascript", "html", "css"],
+    "tags": ["cybersecurity", "consulting", "corporate-website", "responsive"],
       "images": [
         {
           "path": "/images/projects/node-express-mongo-portfolio/cover.png",
@@ -105,14 +104,13 @@
       }
     },
     {
-      "id": "p-2005",
-      "slug": "ecommerce-site",
-      "title": "Cartonaut",
-      "tagline": "A mini e-commerce site with cart and checkout flow.",
-      "description": "Product listing, product details, cart management, and a mock checkout. Focus on reusable UI components, state management, and basic validation.",
-      "status": true,
-      "stack": ["react", "javascript", "node", "express"],
-      "tags": ["ecommerce", "cart", "forms", "validation"],
+    "slug": "osint-investigation-tool",
+    "title": "OSINT Tool",
+    "tagline": "A web application for Open Source Intelligence investigations.",
+    "description": "A Django-based web application designed to support OSINT investigations in Ecuador. It provides an interface for gathering, organizing, and analyzing publicly available information from social media platforms, websites, and databases to assist investigative workflows.",
+    "status": true,
+    "stack": ["python", "django", "javascript"],
+    "tags": ["osint", "investigation", "data-analysis", "cybersecurity", "web-application"],
       "images": [
         {
           "path": "/images/projects/ecommerce-site/cover.png",
@@ -132,13 +130,13 @@
     },
     {
       "id": "p-2006",
-      "slug": "devops-containerized-api",
-      "title": "Containerized Notes API",
-      "tagline": "A small API shipped like a grown-up.",
-      "description": "A Node/Express REST API for notes with environment-based config and a Dockerized dev/prod setup. Built to practice deployment-thinking: ports, env vars, and repeatable builds.",
-      "status": true,
-      "stack": ["node", "express", "docker"],
-      "tags": ["rest", "containers", "env", "deployment"],
+    "slug": "portfolio-ssr-express",
+    "title": "SSR Developer Portfolio",
+    "tagline": "A server-side rendered portfolio built with Express and EJS.",
+    "description": "A dynamic portfolio website using Express routes and EJS templating with full server-side rendering. Data-driven project pages powered by API consumption and clean MVC architecture.",
+    "status": true,
+    "stack": ["nodejs", "express", "ejs", "css"],
+    "tags": ["ssr", "mvc", "routing", "templating", "backend-rendering"],
       "images": [
         {
           "path": "/images/projects/devops-containerized-api/cover.png",
